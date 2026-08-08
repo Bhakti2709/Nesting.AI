@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: lasernest_postgres
+    restart: always
+    environment:
+      POSTGRES_DB: lasernest_db
+      POSTGRES_USER: lasernest_user
+      POSTGRES_PASSWORD: lasernest_secure_password_2026
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: lasernest_backend
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://lasernest_user:lasernest_secure_password_2026@postgres:5432/lasernest_db
+      API_BASE_URL: http://localhost:8000
+    depends_on:
+      - postgres
+    volumes:
+      - ./storage:/app/storage
+
+volumes:
+  postgres_data:
