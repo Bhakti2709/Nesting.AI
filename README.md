@@ -1,3 +1,7 @@
+<p align="center"><img src="docs/cover.png" width="100%" alt="LaserNest AI: a camera maps the leftover metal sheet, then fits new parts onto it"></p>
+
+<p align="center"><img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"> <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white" alt="OpenCV"> <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI"> <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=white" alt="React"></p>
+
 # LaserNest AI – Intelligent Material Optimization & Nesting Platform
 
 LaserNest AI is an Industry 4.0 intelligent material optimization and nesting software platform for industrial laser cutting systems. It automates sheet boundary and remnant detection via computer vision, parses irregular 2D part geometry from DXF files, optimizes part placement using a hybrid Genetic Algorithm + Simulated Annealing engine, generates manufacturing-ready DXF output and PDF reports, and delivers real-time analytics.
