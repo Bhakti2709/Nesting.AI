@@ -1,10 +1,25 @@
-<p align="center"><img src="docs/cover.png" width="100%" alt="LaserNest AI: a camera maps the leftover metal sheet, then fits new parts onto it"></p>
+<div align="center">
 
-<p align="center"><img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"> <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white" alt="OpenCV"> <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI"> <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=white" alt="React"></p>
+<img src="docs/screenshots/nesting_run.png" width="100%" alt="A real LaserNest AI nesting run: 26 L-brackets, plates and gussets placed on an L-shaped offcut while avoiding two holes">
 
-# LaserNest AI – Intelligent Material Optimization & Nesting Platform
+<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"> <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white" alt="OpenCV"> <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI"> <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=white" alt="React">
 
-LaserNest AI is an Industry 4.0 intelligent material optimization and nesting software platform for industrial laser cutting systems. It automates sheet boundary and remnant detection via computer vision, parses irregular 2D part geometry from DXF files, optimizes part placement using a hybrid Genetic Algorithm + Simulated Annealing engine, generates manufacturing-ready DXF output and PDF reports, and delivers real-time analytics.
+**[How it works](#how-it-works)** · **[Architecture](#-system-architecture)** · **[Run it](#-quick-start--running-locally)** · **[Tests](#-running-automated-tests)** · **[Docker](#-docker-deployment)**
+
+</div>
+
+# LaserNest AI – nesting new parts on leftover sheet
+
+A laser-cutting shop throws away a lot of good metal: the offcut left after a job has holes and an odd shape, so nobody wants to measure it again by hand. LaserNest AI maps what is left of the sheet, holes included, and fits the next job's parts onto it.
+
+<sub>Image above: output of `NestingOptimizerEngine.run_optimization` on an L-shaped 1000 × 700 mm offcut with two keep-out holes, 26 parts (8 L-brackets, 8 plates, 10 gussets), 0.2 mm kerf and 1 mm spacing. Every part fits; the empty space on the left is room for the next job.</sub>
+
+## How it works
+
+1. **See the sheet.** A calibrated camera image is turned into a polygon in millimetres, with holes and damaged areas as keep-out zones (OpenCV).
+2. **Read the parts.** DXF files are parsed into outlines, including irregular shapes (ezdxf, Shapely).
+3. **Place them.** A bottom-left-fill heuristic gives a valid first layout; a genetic algorithm and simulated annealing then try rotations and orders to fit more on the same sheet.
+4. **Hand it to the machine.** The layout is exported as a DXF for the laser cutter, with a PDF report of utilization, scrap and cost.
 
 ---
 
