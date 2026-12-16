@@ -34,7 +34,7 @@ class AISegmentationDetector(VisionModelInterface):
         self.classical_fallback = SheetDetectorCV()
         self.net = None
 
-        if os.path.exists(self.model_path):
+        if os.path.exists(self.model_path) and os.path.getsize(self.model_path) > 1024:
             try:
                 self.net = cv2.dnn.readNetFromONNX(self.model_path)
                 print(f"[AI MODEL] Successfully loaded Neural Network model from: {self.model_path}")
