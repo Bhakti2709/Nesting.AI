@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# Environment & local databases
+.env
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated test/runtime artifacts
+storage/exports/
+storage/processed/
+storage/uploads/sheets/test_sample_sheet.jpg
+storage/uploads/parts/sample_test_part.dxf
+backend/storage/exports/
+backend/storage/processed/
+
+# Frontend build & dependencies
+mobile/node_modules/
+mobile/build/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
