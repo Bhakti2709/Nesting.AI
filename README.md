@@ -45,7 +45,7 @@ graph TD
 
 ## ⚡ Key Features
 
-1. **Automatic Sheet & Remnant Detection**: Classical OpenCV computer vision pipeline extracts outer boundaries, internal cutouts, and calibrates pixel distances to real-world millimeters.
+1. **Automatic Sheet & Remnant Detection**: Classical OpenCV computer vision pipeline (`SheetDetectorCV` using Otsu thresholding, Canny edges, and contour extraction) detects outer sheet boundaries, internal cutouts, and calibrates pixels to millimetres; includes an optional ONNX inference interface (`AISegmentationDetector`) when trained weights are supplied at `models/sheet_segmentation.onnx`.
 2. **CAD / DXF Import**: Parses `LINE`, `LWPOLYLINE`, `POLYLINE`, `ARC`, `CIRCLE`, `SPLINE` entities using `ezdxf` and validates closed 2D loops.
 3. **Irregular Part Nesting**: Handles arbitrary polygons, L-shapes, circular geometries, and internal part holes using `Shapely`.
 4. **Hybrid Nesting Engine**: Combines Bottom-Left-Fill (BLF) initial heuristics with Genetic Algorithm evolution and Simulated Annealing local refinement.
@@ -59,17 +59,24 @@ graph TD
 ### 1. Backend Setup
 
 ```bash
-# Navigate to project root
-cd lasernest-ai
+# Clone and enter the repository
+git clone https://github.com/Bhakti2709/Nesting.AI.git
+cd Nesting.AI
 
-# Seed database with machines, materials, and parts
+# Install backend dependencies
+pip install -r backend/requirements.txt
+
+# Recommended: launch database seed, tests, and FastAPI server from repo root
+python run_app.py
+
+# Or seed and start Uvicorn directly (SQLite default; set DATABASE_URL for PostgreSQL)
 python scripts/seed_database.py
-
-# Start FastAPI server
-uvicorn backend.app.main:app --reload --port 8000
+PYTHONPATH=backend uvicorn app.main:app --reload --port 8000
 ```
 
 FastAPI Documentation: `http://127.0.0.1:8000/docs`
+
+> **Note:** Default config uses local SQLite (`./lasernest.db`) for zero-setup runs; configure `DATABASE_URL` and `SECRET_KEY` via environment variables / `.env` before deploying outside local development.
 
 ### 2. Mobile / Web App Setup
 
@@ -86,7 +93,7 @@ React UI: `http://localhost:3000`
 ## 🧪 Running Automated Tests
 
 ```bash
-# Run Pytest suite for geometry, nesting engine, and APIs
+# Run Pytest suite for vision, DXF import/export, G-code, geometry, nesting, and APIs
 pytest backend/tests/
 ```
 
