@@ -19,6 +19,7 @@ storage/uploads/sheets/test_sample_sheet.jpg
 storage/uploads/parts/sample_test_part.dxf
 backend/storage/exports/
 backend/storage/processed/
+backend/storage/uploads/
 
 # Frontend build & dependencies
 mobile/node_modules/
