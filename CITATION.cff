@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use LaserNest AI (Nesting.AI) in your research or manufacturing workflow, please cite it using this metadata."
+title: "LaserNest AI: Camera-Calibrated 2D Irregular Sheet-Metal Remnant DXF Nesting with Hybrid GA+SA Optimization"
+abstract: "An open-source computational geometry and computer vision workbench converting calibrated remnant photographs and CAD DXF contours into kerf-compensated collision-free nested DXF cutting layouts."
+version: "1.0.0"
+date-released: 2026-12-19
+license: "MIT"
+authors:
+  - family-names: "Kadam"
+    given-names: "Bhakti Ajay"
+    email: "kadambhakti2709@gmail.com"
+    orcid: "https://orcid.org/0009-0009-7418-765X"
+    affiliation: "Department of Computer Science & Engineering, School of Engineering & Technology, Sanjivani University, Kopargaon, Maharashtra, India"
+repository-code: "https://github.com/Bhakti2709/Nesting.AI"
+url: "https://bhakti2709.github.io/Nesting.AI/"
+keywords:
+  - computational-geometry
+  - 2d-nesting
+  - dxf
+  - genetic-algorithm
+  - simulated-annealing
+  - computer-vision
